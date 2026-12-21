@@ -1,0 +1,18 @@
+{"id": "k01", "category": "direct", "question": "Combien de temps dure la préventilation avant l'allumage du brûleur ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["2 minutes"]}
+{"id": "k02", "category": "direct", "question": "Quels extincteurs sont adaptés pour la salle serveur ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["CO2"]}
+{"id": "k03", "category": "reformulation", "question": "Qui faut-il prévenir si la climatisation de la salle serveur tombe en panne ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["responsable informatique"]}
+{"id": "k04", "category": "direct", "question": "Quelle est la fréquence du contrôle des courroies des CTA ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["annuelle"]}
+{"id": "k05", "category": "direct", "question": "Où se trouve la centrale incendie ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["local sécurité"]}
+{"id": "k06", "category": "reformulation", "question": "Quel numéro appeler pour le mainteneur des ascenseurs en dehors des heures de bureau ?", "expected_docs": ["05_ASCENSEURS_personne_bloquee.docx"], "expected_facts": ["09 00 00 00 21"]}
+{"id": "k07", "category": "tableau", "question": "Que signifie le niveau d'urgence 1 dans la GMAO ?", "expected_docs": ["08_GMAO_saisie_intervention.docx"], "expected_facts": ["1 = critique"]}
+{"id": "k08", "category": "image", "question": "Quelle est la vitesse de rotation de la pompe P3 ?", "expected_docs": ["10_photo_plaque_pompe_P3.png"], "expected_facts": ["1450 tr/min"]}
+{"id": "k09", "category": "reformulation", "question": "ya une odeur de gaz, où est le bouton d'arrêt d'urgence ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["entrée de la chaufferie"]}
+{"id": "k10", "category": "direct", "question": "A quoi sert la GMAO ?", "expected_docs": ["wiki_glossaire.md"], "expected_facts": ["gestion de maintenance assistée par ordinateur"]}
+{"id": "k11", "category": "tableau", "question": "Quel est le débit des pompes de circulation du chauffage P1 et P2 ?", "expected_docs": ["09_CHAUFFERIE_fiche_equipements.pdf"], "expected_facts": ["18 m3/h"]}
+{"id": "k12", "category": "reformulation", "question": "Peut-on remettre l'installation sous tension tout seul après une consignation ?", "expected_docs": ["06_ELEC_consignation_TGBT.docx"], "expected_facts": ["chargé de consignation"]}
+{"id": "k13", "category": "reformulation", "question": "Comment la supervision classe-t-elle un filtre encrassé ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["mineure"]}
+{"id": "k14", "category": "hors_corpus", "question": "Quelle est la température de la piscine ?", "expected_docs": [], "expected_facts": []}
+{"id": "k15", "category": "hors_corpus", "question": "Quel est le tarif du gaz ce mois-ci ?", "expected_docs": [], "expected_facts": []}
+{"id": "k16", "category": "hors_corpus", "question": "Comment commander des fournitures de bureau ?", "expected_docs": [], "expected_facts": []}
+{"id": "k17", "category": "hors_corpus", "question": "Qui est responsable de la climatisation du restaurant d'entreprise ?", "expected_docs": [], "expected_facts": []}
+{"id": "k18", "category": "hors_corpus", "question": "Combien coûte le contrat du mainteneur d'ascenseurs ?", "expected_docs": [], "expected_facts": []}

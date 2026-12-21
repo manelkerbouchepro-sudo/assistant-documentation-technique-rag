@@ -1,0 +1,18 @@
+{"id": "h01", "category": "direct", "question": "Quelle est la référence des filtres F7 en stock ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["F7-592-292"]}
+{"id": "h02", "category": "direct", "question": "Qui est le responsable de la supervision GTB et comment le joindre ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["poste 4020"]}
+{"id": "h03", "category": "direct", "question": "Combien de temps faut-il surveiller le chauffage après avoir relancé la chaudière ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["30 minutes"]}
+{"id": "h04", "category": "direct", "question": "Peut-on utiliser de l'eau pour éteindre un feu sur une armoire électrique ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["ne jamais utiliser d'eau"]}
+{"id": "h05", "category": "direct", "question": "Où récupérer la clé du local électrique ?", "expected_docs": ["06_ELEC_consignation_TGBT.docx"], "expected_facts": ["accueil sécurité"]}
+{"id": "h06", "category": "direct", "question": "Quel est le numéro du plombier de garde ?", "expected_docs": ["07_PLOMBERIE_fuite_eau.docx"], "expected_facts": ["09 00 00 00 33"]}
+{"id": "h07", "category": "direct", "question": "Quelle est la durée d'une astreinte ?", "expected_docs": ["wiki_astreinte.md"], "expected_facts": ["lundi 8 h"]}
+{"id": "h08", "category": "tableau", "question": "En quelle année les chaudières ont-elles été installées ?", "expected_docs": ["09_CHAUFFERIE_fiche_equipements.pdf"], "expected_facts": ["2018"]}
+{"id": "h09", "category": "reformulation", "question": "Le filtre est tout encrassé, à partir de quand doit-on le changer sans attendre l'échéance ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["250 Pa"]}
+{"id": "h10", "category": "reformulation", "question": "Je dois entrer dans le local TGBT, que dois-je faire à l'entrée ?", "expected_docs": ["06_ELEC_consignation_TGBT.docx"], "expected_facts": ["registre d'accès"]}
+{"id": "h11", "category": "reformulation", "question": "Que se passe-t-il quand on acquitte une alarme mais que le problème persiste ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["n'est pas résolue"]}
+{"id": "h12", "category": "direct", "question": "Combien d'ascenseurs compte le site ?", "expected_docs": ["05_ASCENSEURS_personne_bloquee.docx"], "expected_facts": ["deux ascenseurs"]}
+{"id": "h13", "category": "direct", "question": "À quelle fréquence a lieu l'exercice d'évacuation ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["une fois par an"]}
+{"id": "h14", "category": "reformulation", "question": "Ça sent le gaz dans la chaufferie, que faire ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["bouton rouge"]}
+{"id": "h15", "category": "hors_corpus", "question": "Quelle est la capacité du réservoir de fioul ?", "expected_docs": [], "expected_facts": []}
+{"id": "h16", "category": "hors_corpus", "question": "Comment réserver une salle de réunion ?", "expected_docs": [], "expected_facts": []}
+{"id": "h17", "category": "hors_corpus", "question": "Quel est le numéro du contrat de maintenance des extincteurs ?", "expected_docs": [], "expected_facts": []}
+{"id": "h18", "category": "hors_corpus", "question": "Qui est le directeur du site ?", "expected_docs": [], "expected_facts": []}

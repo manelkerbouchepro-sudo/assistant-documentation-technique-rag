@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest>=8.0
+httpx>=0.27           # client de test FastAPI
+reportlab>=4.0        # uniquement pour régénérer le corpus fictif

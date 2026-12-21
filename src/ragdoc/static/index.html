@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant de documentation technique (démo)</title>
+<style>
+  :root { --bg:#f5f7fa; --card:#fff; --ink:#1c2733; --muted:#5d6b7a; --line:#dde3ea; --accent:#0b5cad;
+          --ok:#1d7a46; --warn:#a15c00; --none:#8a3b3b; --mark:#fff0a6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--accent); color:#fff; padding:14px 20px; }
+  header h1 { margin:0; font-size:1.15rem; }
+  header p { margin:2px 0 0; font-size:.85rem; opacity:.9; }
+  .layout { display:grid; grid-template-columns: 1fr 280px; gap:20px; max-width:1100px; margin:20px auto; padding:0 16px; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { order:2; } }
+  main { min-width:0; }
+  #chat { display:flex; flex-direction:column; gap:14px; min-height:200px; }
+  .bubble-q { align-self:flex-end; background:var(--accent); color:#fff; padding:10px 14px; border-radius:14px 14px 2px 14px; max-width:85%; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .badge { display:inline-block; font-size:.75rem; font-weight:600; padding:2px 8px; border-radius:99px; margin-right:6px; }
+  .b-trouvee { background:#e1f3e8; color:var(--ok); } .b-incertaine { background:#fdeccf; color:var(--warn); }
+  .b-aucune { background:#f6e0e0; color:var(--none); } .b-mode { background:#e8eef6; color:var(--muted); }
+  .answer { white-space:pre-wrap; margin:10px 0; }
+  .answer a, .src-head a { color:var(--accent); }
+  details.src { border-top:1px solid var(--line); padding:8px 0; }
+  details.src summary { cursor:pointer; font-size:.9rem; }
+  .src-text { white-space:pre-wrap; font-size:.9rem; color:#2a3744; margin:8px 0 0; }
+  .src-img { max-width:100%; border-radius:8px; border:1px solid var(--line); margin-top:8px; }
+  mark { background:var(--mark); padding:0 1px; }
+  form { position:sticky; bottom:0; background:var(--bg); padding:14px 0 10px; display:flex; gap:8px; }
+  input[type=text] { flex:1; font:inherit; padding:11px 13px; border:1px solid var(--line); border-radius:10px; }
+  button { font:inherit; padding:0 18px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 16px; }
+  .chip { background:#fff; color:var(--accent); border:1px solid var(--line); border-radius:99px; padding:6px 12px; font-size:.85rem; }
+  aside .card { font-size:.88rem; } aside h2 { font-size:.95rem; margin:0 0 8px; }
+  aside ul { list-style:none; padding:0; margin:0; } aside li { padding:4px 0; border-bottom:1px solid var(--line); }
+  aside li:last-child { border-bottom:0; } .kind { color:var(--muted); font-size:.75rem; }
+  .notice { font-size:.8rem; color:var(--muted); margin-top:10px; }
+  .intro { color:var(--muted); font-size:.92rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Assistant de documentation technique</h1>
+  <p>Démo : site fictif « Les Tilleuls ». Tous les documents sont inventés pour l'exemple.</p>
+</header>
+<div class="layout">
+  <main>
+    <p class="intro">Posez une question sur les procédures, les équipements ou les consignes. La réponse indique toujours le document d'où elle vient.</p>
+    <div class="chips" id="chips"></div>
+    <div id="chat" aria-live="polite"></div>
+    <form id="form">
+      <label for="q" style="position:absolute;left:-9999px">Votre question</label>
+      <input id="q" type="text" placeholder="Ex. : quelle est la pression normale du circuit de chauffage ?" autocomplete="off" required minlength="3" maxlength="500">
+      <button id="go" type="submit">Envoyer</button>
+    </form>
+  </main>
+  <aside>
+    <div class="card">
+      <h2>Documents indexés</h2>
+      <ul id="docs"></ul>
+      <p class="notice" id="mode"></p>
+    </div>
+  </aside>
+</div>
+<script>
+const SUGGESTIONS = [
+  "Quelle est la pression normale du circuit de chauffage ?",
+  "Que faire si une personne est bloquée dans l'ascenseur ?",
+  "Quel est le débit nominal de la pompe P3 ?",
+  "Quelles sont les étapes d'une consignation électrique ?",
+  "Quelle est la fréquence de remplacement des filtres F7 ?"
+];
+const KIND = { docx:"Word", pdf:"PDF", md:"Wiki", image:"Photo (OCR)" };
+const chat = document.getElementById("chat"), form = document.getElementById("form"),
+      input = document.getElementById("q"), go = document.getElementById("go");
+
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fold = s => Array.from(s).map(c => c.normalize("NFD")[0].toLowerCase()).join(""); // sans accents, même longueur
+const STOP = new Set("quel quelle quels quelles dans pour avec sans sont est que qui quoi comment combien faut-il faire peut elle elles cette cela les des une aux".split(" "));
+
+function highlight(text, question) {
+  const words = fold(question).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !STOP.has(w));
+  if (!words.length) return esc(text);
+  const folded = fold(text), ranges = [];
+  for (const w of words) { let i = folded.indexOf(w); while (i !== -1) { ranges.push([i, i + w.length]); i = folded.indexOf(w, i + w.length); } }
+  ranges.sort((a, b) => a[0] - b[0]);
+  let out = "", pos = 0;
+  for (const [s, e] of ranges) { if (s < pos) continue; out += esc(text.slice(pos, s)) + "<mark>" + esc(text.slice(s, e)) + "</mark>"; pos = e; }
+  return out + esc(text.slice(pos));
+}
+
+function renderAnswer(a) {
+  const label = { trouvee: "Réponse trouvée", incertaine: "À vérifier", aucune: "Pas de réponse fiable" }[a.status];
+  const mode = a.mode === "llm" ? "rédigée par un modèle de langage" : (a.mode === "extraits" ? "extraits des documents" : "");
+  const body = esc(a.text).replace(/\[(\d+)\]/g, (m, n) => `<a href="#s-${a._id}-${n}">[${n}]</a>`);
+  const sources = a.sources.map(s => {
+    const where = esc(s.doc_title) + " › " + esc(s.section) + (s.page ? " (p. " + s.page + ")" : "");
+    const img = s.kind === "image" ? `<img class="src-img" src="/documents/${encodeURIComponent(s.doc)}" alt="Photo source : ${esc(s.doc_title)}">` : "";
+    return `<details class="src" id="s-${a._id}-${s.n}" ${s.n === 1 ? "open" : ""}>
+      <summary><strong>[${s.n}]</strong> ${where}</summary>
+      ${img}<div class="src-text">${highlight(s.text, a.question)}</div>
+      <div class="notice"><a href="/documents/${encodeURIComponent(s.doc)}" target="_blank" rel="noopener">Ouvrir le document ${esc(s.doc)}</a></div>
+    </details>`;
+  }).join("");
+  return `<div class="card">
+    <span class="badge b-${a.status}">${label}</span>${mode ? `<span class="badge b-mode">${mode}</span>` : ""}
+    <span class="notice">confiance ${Math.round(a.confidence * 100)} %</span>
+    <div class="answer">${body}</div>${sources}</div>`;
+}
+
+let counter = 0;
+async function ask(question) {
+  chat.insertAdjacentHTML("beforeend", `<div class="bubble-q">${esc(question)}</div>`);
+  go.disabled = true;
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" },
+                                        body: JSON.stringify({ question }) });
+    if (!r.ok) throw new Error("Erreur " + r.status);
+    const a = await r.json(); a._id = ++counter;
+    chat.insertAdjacentHTML("beforeend", renderAnswer(a));
+  } catch (e) {
+    chat.insertAdjacentHTML("beforeend", `<div class="card"><span class="badge b-aucune">Erreur</span> ${esc(String(e.message))}</div>`);
+  } finally { go.disabled = false; input.focus(); window.scrollTo(0, document.body.scrollHeight); }
+}
+
+form.addEventListener("submit", e => { e.preventDefault(); const q = input.value.trim(); if (q.length >= 3) { input.value = ""; ask(q); } });
+document.getElementById("chips").innerHTML = SUGGESTIONS.map(s => `<button type="button" class="chip">${esc(s)}</button>`).join("");
+document.getElementById("chips").addEventListener("click", e => { if (e.target.classList.contains("chip")) ask(e.target.textContent); });
+
+const preset = new URLSearchParams(location.search).get("q");  // lien partageable : /?q=ma+question
+if (preset && preset.trim().length >= 3) ask(preset.trim().slice(0, 500));
+
+fetch("/api/documents").then(r => r.json()).then(list => {
+  document.getElementById("docs").innerHTML = list.map(d =>
+    `<li><a href="/documents/${encodeURIComponent(d.name)}" target="_blank" rel="noopener">${esc(d.title)}</a><br><span class="kind">${KIND[d.kind] || d.kind}</span></li>`).join("");
+});
+fetch("/api/health").then(r => r.json()).then(h => {
+  document.getElementById("mode").textContent = h.mode === "llm"
+    ? "Mode : réponses rédigées par un modèle de langage à partir des extraits."
+    : "Mode : extraits des documents (aucun modèle de langage branché).";
+});
+</script>
+</body>
+</html>

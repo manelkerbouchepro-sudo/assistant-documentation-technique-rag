@@ -1,0 +1,57 @@
+{
+ "_commentaire": "Lexique métier : expression courante dans une question -> vocabulaire utilisé dans la documentation. Écrit à la main à partir du vocabulaire du site ; à enrichir avec les vraies questions des utilisateurs.",
+ "que faire": [
+  "conduite à tenir",
+  "procédure"
+ ],
+ "local informatique": [
+  "salle serveur"
+ ],
+ "salle informatique": [
+  "salle serveur"
+ ],
+ "salle des serveurs": [
+  "salle serveur"
+ ],
+ "datacenter": [
+  "salle serveur"
+ ],
+ "trop chaud": [
+  "température",
+  "alarme"
+ ],
+ "surchauffe": [
+  "température",
+  "alarme"
+ ],
+ "relancer": [
+  "redémarrage",
+  "redémarrer"
+ ],
+ "repart": [
+  "redémarrage"
+ ],
+ "coincé": [
+  "bloquée"
+ ],
+ "coincée": [
+  "bloquée"
+ ],
+ "nuit": [
+  "astreinte"
+ ],
+ "week-end": [
+  "astreinte"
+ ],
+ "panne": [
+  "défaut"
+ ],
+ "inondation": [
+  "fuite d'eau",
+  "vanne"
+ ],
+ "eau par terre": [
+  "fuite d'eau",
+  "vanne"
+ ]
+}

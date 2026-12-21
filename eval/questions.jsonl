@@ -1,0 +1,36 @@
+{"id": "q01", "category": "direct", "question": "Quelle est la pression normale du circuit de chauffage avant de redémarrer la chaudière ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["1,5 et 2,0 bar"]}
+{"id": "q02", "category": "direct", "question": "Combien de tentatives de réarmement sont autorisées sur la chaudière ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["2 tentatives"]}
+{"id": "q03", "category": "direct", "question": "Que faire si la pression du circuit est inférieure à 1 bar ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["ne pas redémarrer", "astreinte"]}
+{"id": "q04", "category": "direct", "question": "À quelle fréquence remplace-t-on les filtres F7 des CTA ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["tous les 6 mois"]}
+{"id": "q05", "category": "direct", "question": "À partir de quelle perte de charge faut-il remplacer un filtre F7 ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["250 Pa"]}
+{"id": "q06", "category": "direct", "question": "Quel est le délai de prise en compte d'une alarme critique dans la GTB ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["15 minutes"]}
+{"id": "q07", "category": "direct", "question": "À quelle température se déclenche l'alarme critique de la salle serveur ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["30 °C"]}
+{"id": "q08", "category": "direct", "question": "Quelle est la consigne de température de la salle serveur ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["23 °C"]}
+{"id": "q09", "category": "direct", "question": "Où se trouve le point de rassemblement en cas d'évacuation ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["point A", "point B"]}
+{"id": "q10", "category": "direct", "question": "Quel jour l'alarme incendie est-elle testée ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["mardi à 10 h"]}
+{"id": "q11", "category": "direct", "question": "Que faire si une personne est bloquée dans l'ascenseur ?", "expected_docs": ["05_ASCENSEURS_personne_bloquee.docx"], "expected_facts": ["interphone", "mainteneur"]}
+{"id": "q12", "category": "direct", "question": "Quel est le délai d'intervention du mainteneur d'ascenseur en dehors des heures ouvrées ?", "expected_docs": ["05_ASCENSEURS_personne_bloquee.docx"], "expected_facts": ["90 minutes"]}
+{"id": "q13", "category": "direct", "question": "Quelles sont les étapes d'une consignation électrique ?", "expected_docs": ["06_ELEC_consignation_TGBT.docx"], "expected_facts": ["condamner", "vérifier l'absence de tension"]}
+{"id": "q14", "category": "direct", "question": "Où se trouve la vanne générale d'eau ?", "expected_docs": ["07_PLOMBERIE_fuite_eau.docx"], "expected_facts": ["niveau -1", "gauche"]}
+{"id": "q15", "category": "direct", "question": "Sous quel délai faut-il saisir une intervention dans la GMAO ?", "expected_docs": ["08_GMAO_saisie_intervention.docx"], "expected_facts": ["24 heures"]}
+{"id": "q16", "category": "direct", "question": "Après combien de temps faut-il appeler l'astreinte de niveau 2 ?", "expected_docs": ["wiki_astreinte.md"], "expected_facts": ["10 minutes"]}
+{"id": "q17", "category": "direct", "question": "Que signifie CTA ?", "expected_docs": ["wiki_glossaire.md"], "expected_facts": ["centrale de traitement d'air"]}
+{"id": "q18", "category": "direct", "question": "Quelle est la consigne de départ du chauffage en hiver ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx", "03_GTB_guide_alarmes.pdf"], "expected_facts": ["70 °C"]}
+{"id": "q19", "category": "tableau", "question": "Quelle est la puissance de la chaudière C1 ?", "expected_docs": ["09_CHAUFFERIE_fiche_equipements.pdf"], "expected_facts": ["400 kW"]}
+{"id": "q20", "category": "tableau", "question": "Quel est le débit de la pompe P4 ?", "expected_docs": ["09_CHAUFFERIE_fiche_equipements.pdf"], "expected_facts": ["6 m3/h"]}
+{"id": "q21", "category": "tableau", "question": "Quels champs sont obligatoires pour saisir une intervention dans la GMAO ?", "expected_docs": ["08_GMAO_saisie_intervention.docx"], "expected_facts": ["temps passé"]}
+{"id": "q22", "category": "tableau", "question": "Quelle est la fréquence du nettoyage du bac à condensats ?", "expected_docs": ["02_CVC_maintenance_CTA.docx"], "expected_facts": ["annuelle (mai)"]}
+{"id": "q23", "category": "image", "question": "Quel est le débit nominal de la pompe P3 ?", "expected_docs": ["10_photo_plaque_pompe_P3.png"], "expected_facts": ["12 m3/h"]}
+{"id": "q24", "category": "image", "question": "Quelle est la tension d'alimentation de la pompe P3 ?", "expected_docs": ["10_photo_plaque_pompe_P3.png"], "expected_facts": ["400 V"]}
+{"id": "q25", "category": "image", "question": "Quelle est la puissance de la pompe P3 ?", "expected_docs": ["10_photo_plaque_pompe_P3.png"], "expected_facts": ["0,75 kW"]}
+{"id": "q26", "category": "reformulation", "question": "Le chauffage ne repart pas après un arrêt, comment relancer la chaudière ?", "expected_docs": ["01_CVC_redemarrage_chaudiere.docx"], "expected_facts": ["RESET"]}
+{"id": "q27", "category": "reformulation", "question": "Il fait trop chaud dans le local informatique, est-ce grave ?", "expected_docs": ["03_GTB_guide_alarmes.pdf"], "expected_facts": ["27 °C", "30 °C"]}
+{"id": "q28", "category": "reformulation", "question": "Il y a de l'eau par terre au sous-sol, que dois-je couper ?", "expected_docs": ["07_PLOMBERIE_fuite_eau.docx"], "expected_facts": ["vanne V1"]}
+{"id": "q29", "category": "reformulation", "question": "Quel extincteur utiliser sur un coffret électrique ?", "expected_docs": ["04_SECURITE_consignes_incendie.pdf"], "expected_facts": ["CO2"]}
+{"id": "q30", "category": "reformulation", "question": "Quelqu'un est coincé dans la cabine, qui appeler ?", "expected_docs": ["05_ASCENSEURS_personne_bloquee.docx"], "expected_facts": ["09 00 00 00 21"]}
+{"id": "q31", "category": "reformulation", "question": "Qui prévenir la nuit en cas de panne sur un équipement technique ?", "expected_docs": ["wiki_astreinte.md"], "expected_facts": ["poste 4012"]}
+{"id": "q32", "category": "hors_corpus", "question": "Quel est le menu de la cantine cette semaine ?", "expected_docs": [], "expected_facts": []}
+{"id": "q33", "category": "hors_corpus", "question": "Quelle est la procédure de remplacement du groupe électrogène ?", "expected_docs": [], "expected_facts": []}
+{"id": "q34", "category": "hors_corpus", "question": "Combien de places de parking sont réservées aux visiteurs ?", "expected_docs": [], "expected_facts": []}
+{"id": "q35", "category": "hors_corpus", "question": "Comment réinitialiser mon mot de passe de messagerie ?", "expected_docs": [], "expected_facts": []}
+{"id": "q36", "category": "hors_corpus", "question": "Quel est le montant du budget de maintenance de l'année prochaine ?", "expected_docs": [], "expected_facts": []}
