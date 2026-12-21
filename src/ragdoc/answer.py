@@ -18,6 +18,7 @@ log = logging.getLogger(__name__)
 #   confiance < ABSTAIN_BELOW            -> "aucune"    : pas de réponse
 CONFIDENT_FROM = 0.5
 ABSTAIN_BELOW = 0.25
+MIN_TERMS_FOR_CONFIDENCE = 2  # une question d'un seul mot utile (« quel est son numéro ? ») n'est jamais « sûre »
 
 SYSTEM_PROMPT = (
     "Tu es un assistant de documentation technique pour des équipes de maintenance de bâtiment. "
@@ -158,9 +159,12 @@ def build_sources(index: HybridIndex, result) -> list[Source]:
 def answer_question(index: HybridIndex, question: str, top_k: int = 4, llm=None) -> Answer:
     result = index.search(question, k=top_k * 3)
     sources = build_sources(index, result)[:top_k]
-    confidence = round(result.confidence, 2)
+    raw = result.confidence
+    if len(result.query_terms) < MIN_TERMS_FOR_CONFIDENCE:
+        raw = min(raw, CONFIDENT_FROM - 0.01)  # trop peu de mots pour être sûr : « à vérifier » au mieux
+    confidence = round(raw, 2)
 
-    if not sources or result.confidence < ABSTAIN_BELOW:
+    if not sources or raw < ABSTAIN_BELOW:
         return Answer(
             question,
             "Je n'ai pas trouvé de réponse fiable dans la documentation. Reformulez la question "
@@ -168,7 +172,7 @@ def answer_question(index: HybridIndex, question: str, top_k: int = 4, llm=None)
             "aucune", confidence, True, [], "aucune",
         )
 
-    status = "trouvee" if result.confidence >= CONFIDENT_FROM else "incertaine"
+    status = "trouvee" if raw >= CONFIDENT_FROM else "incertaine"
 
     if llm is not None:
         try:

@@ -19,6 +19,13 @@ def test_statuses(index):
     assert none.status == "aucune" and none.abstained and none.sources == []
 
 
+def test_one_word_question_is_never_presented_as_sure(index):
+    # « son » ne renvoie à rien (pas de mémoire de conversation) : il ne reste que « numéro »,
+    # présent dans la page d'astreinte, ce qui donnait 100 % de confiance.
+    ans = answer_question(index, "quel est son numero")
+    assert ans.status != "trouvee" and ans.confidence < 0.5
+
+
 def test_sources_are_grouped_by_section_and_tables_are_complete(index):
     ans = answer_question(index, "Quels champs sont obligatoires pour saisir une intervention dans la GMAO ?")
     sections = [(s.doc, s.section) for s in ans.sources]

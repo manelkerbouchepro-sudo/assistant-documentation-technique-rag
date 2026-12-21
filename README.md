@@ -157,6 +157,7 @@ idée honnête.
   sans réponse mais qui reprend des mots du corpus (« contrat du mainteneur d'ascenseurs ») peut être
   présentée comme sûre. Le mode « modèle de langage », qui sait dire « les extraits ne contiennent pas
   la réponse », est le moyen de réduire ce risque, à mesurer sur des questions réelles.
+- **Pas de mémoire de conversation** : chaque question est traitée seule. « Quel est son numéro ? » après une question sur l'astreinte ne renvoie à rien. Une question qui ne contient qu'un seul mot utile est toujours présentée comme « à vérifier », jamais comme sûre.
 - **Le mode extraits ne rédige rien** : sur « il fait trop chaud, est-ce grave ? », il montre un
   passage, pas une conclusion.
 - **OCR** : testé sur une image nette. Des photos réelles (angle, reflets, plaque abîmée) donneront
